@@ -82,8 +82,53 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 
+let score = 0;
+
+function updateScore() {
+  document.getElementById('score').textContent = score;
+}
+
+function move() {
+  direction = { ...nextDirection };
+  const head = {
+    x: snake[0].x + direction.x,
+    y: snake[0].y + direction.y,
+  };
+
+  if (head.x < 0 || head.x >= GRID_SIZE || head.y < 0 || head.y >= GRID_SIZE) {
+    return gameOver();
+  }
+
+  if (snake.some(s => s.x === head.x && s.y === head.y)) {
+    return gameOver();
+  }
+
+  snake.unshift(head);
+
+  if (head.x === apple.x && head.y === apple.y) {
+    score++;
+    updateScore();
+    spawnApple();
+  } else {
+    snake.pop();
+  }
+
+  drawGrid();
+  drawSnake();
+  drawApple();
+}
+
+let gameLoop = null;
+
+function startLoop() {
+  gameLoop = setInterval(move, SPEED);
+}
+
 initSnake();
 spawnApple();
+score = 0;
+updateScore();
 drawGrid();
 drawSnake();
 drawApple();
+startLoop();
