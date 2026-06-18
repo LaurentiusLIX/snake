@@ -12,3 +12,34 @@ function drawGrid() {
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
+
+let snake = [];
+let direction = { x: 1, y: 0 };
+let nextDirection = { x: 1, y: 0 };
+
+function initSnake() {
+  const center = Math.floor(GRID_SIZE / 2);
+  snake = [
+    { x: center, y: center },
+    { x: center - 1, y: center },
+    { x: center - 2, y: center },
+  ];
+  direction = { x: 1, y: 0 };
+  nextDirection = { x: 1, y: 0 };
+}
+
+function drawSnake() {
+  snake.forEach((segment, index) => {
+    ctx.fillStyle = index === 0 ? '#4f4' : '#2a2';
+    ctx.fillRect(
+      segment.x * CELL_SIZE + 1,
+      segment.y * CELL_SIZE + 1,
+      CELL_SIZE - 2,
+      CELL_SIZE - 2
+    );
+  });
+}
+
+initSnake();
+drawGrid();
+drawSnake();
