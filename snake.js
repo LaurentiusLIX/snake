@@ -40,6 +40,32 @@ function drawSnake() {
   });
 }
 
+let apple = { x: 0, y: 0 };
+
+function spawnApple() {
+  const free = [];
+  for (let x = 0; x < GRID_SIZE; x++) {
+    for (let y = 0; y < GRID_SIZE; y++) {
+      if (!snake.some(s => s.x === x && s.y === y)) {
+        free.push({ x, y });
+      }
+    }
+  }
+  apple = free[Math.floor(Math.random() * free.length)];
+}
+
+function drawApple() {
+  ctx.fillStyle = '#e33';
+  ctx.fillRect(
+    apple.x * CELL_SIZE + 1,
+    apple.y * CELL_SIZE + 1,
+    CELL_SIZE - 2,
+    CELL_SIZE - 2
+  );
+}
+
 initSnake();
+spawnApple();
 drawGrid();
 drawSnake();
+drawApple();
