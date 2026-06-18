@@ -124,10 +124,50 @@ function startLoop() {
   gameLoop = setInterval(move, SPEED);
 }
 
+function getHighscore() {
+  return parseInt(localStorage.getItem('snakeHighscore') || '0', 10);
+}
+
+function saveHighscore(s) {
+  if (s > getHighscore()) {
+    localStorage.setItem('snakeHighscore', s);
+  }
+}
+
+function updateHighscoreDisplay() {
+  const hs = getHighscore();
+  document.getElementById('highscore').textContent = hs;
+}
+
+function gameOver() {
+  clearInterval(gameLoop);
+  saveHighscore(score);
+
+  document.getElementById('final-score').textContent = score;
+  document.getElementById('final-highscore').textContent = getHighscore();
+  document.getElementById('game-over').classList.remove('hidden');
+}
+
+function restartGame() {
+  document.getElementById('game-over').classList.add('hidden');
+  initSnake();
+  spawnApple();
+  score = 0;
+  updateScore();
+  updateHighscoreDisplay();
+  drawGrid();
+  drawSnake();
+  drawApple();
+  startLoop();
+}
+
+document.getElementById('restart-btn').addEventListener('click', restartGame);
+
 initSnake();
 spawnApple();
 score = 0;
 updateScore();
+updateHighscoreDisplay();
 drawGrid();
 drawSnake();
 drawApple();
