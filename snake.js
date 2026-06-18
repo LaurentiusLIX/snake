@@ -15,7 +15,7 @@ function drawGrid() {
 
 let snake = [];
 let direction = { x: 1, y: 0 };
-let nextDirection = { x: 1, y: 0 };
+let inputQueue = [];
 
 function initSnake() {
   const center = Math.floor(GRID_SIZE / 2);
@@ -25,7 +25,7 @@ function initSnake() {
     { x: center - 2, y: center },
   ];
   direction = { x: 1, y: 0 };
-  nextDirection = { x: 1, y: 0 };
+  inputQueue = [];
 }
 
 function drawSnake() {
@@ -65,20 +65,15 @@ function drawApple() {
 }
 
 document.addEventListener('keydown', (e) => {
+  const last = inputQueue.length > 0 ? inputQueue[inputQueue.length - 1] : direction;
+  let next = null;
   switch (e.key) {
-    case 'ArrowUp':
-      if (direction.y !== 1) nextDirection = { x: 0, y: -1 };
-      break;
-    case 'ArrowDown':
-      if (direction.y !== -1) nextDirection = { x: 0, y: 1 };
-      break;
-    case 'ArrowLeft':
-      if (direction.x !== 1) nextDirection = { x: -1, y: 0 };
-      break;
-    case 'ArrowRight':
-      if (direction.x !== -1) nextDirection = { x: 1, y: 0 };
-      break;
+    case 'ArrowUp':    if (last.y !== 1)  next = { x: 0, y: -1 }; break;
+    case 'ArrowDown':  if (last.y !== -1) next = { x: 0, y: 1 };  break;
+    case 'ArrowLeft':  if (last.x !== 1)  next = { x: -1, y: 0 }; break;
+    case 'ArrowRight': if (last.x !== -1) next = { x: 1, y: 0 };  break;
   }
+  if (next && inputQueue.length < 2) inputQueue.push(next);
   e.preventDefault();
 });
 
@@ -89,7 +84,7 @@ function updateScore() {
 }
 
 function move() {
-  direction = { ...nextDirection };
+  if (inputQueue.length > 0) direction = inputQueue.shift();
   const head = {
     x: snake[0].x + direction.x,
     y: snake[0].y + direction.y,
